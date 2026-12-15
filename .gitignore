@@ -13,3 +13,10 @@ QtBeets.app/
 build/
 .mypy_cache/
 .pytest_cache/
+
+# Dependency locking environments
+.venv-lock/
+.venv-verify/
+
+# Downloaded Python wheels
+.wheelhouse/
