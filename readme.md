@@ -93,5 +93,5 @@ Encapsulate user actions as commands for decoupled and extensible UI interaction
 - **install:** cx_Freeze: `pip install cx_Freeze`
 - **install dependencies:** `pip install -r requirements.txt`
 - **build (macOS users):** `python build.py bdist_mac`
-- **build (macOS users):** `python setup.py build`
+- **build (MS Windows users):** `python setup.py build`
 - find a `qtbeets-1.4` application in the `build` folder.
