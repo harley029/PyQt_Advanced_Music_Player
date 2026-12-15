@@ -2,9 +2,13 @@ name: Python App Tests CI
 
 on:
   push:
-    branches: [ main ]
+    branches: 
+      - main
+      - test/python-3.12
   pull_request:
-    branches: [ main ]
+    branches: 
+      - main
+  workflow_dispatch:
 
 jobs:
   build:
@@ -17,7 +21,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v6
       with:
-        python-version: '3.9'
+        python-version: '3.12'
 
     - name: Install system dependencies for PyQt5
       run: |
