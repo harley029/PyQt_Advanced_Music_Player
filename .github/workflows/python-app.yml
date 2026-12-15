@@ -41,7 +41,7 @@ jobs:
 
     - name: Install Python dependencies
       run: |
-        python -m pip install --require-hashes --only-binary=:all: -r requirements-macos.lock
+        python -m pip install --require-hashes --only-binary=:all: -r requirements-linux.lock
         python -m pip check
 
     - name: Set up virtual display
