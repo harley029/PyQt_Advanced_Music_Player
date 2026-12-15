@@ -2,17 +2,23 @@ name: Python App Tests CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-24.04
 
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
 
     - name: Set up Python
       uses: actions/setup-python@v6
@@ -46,13 +52,28 @@ jobs:
 
     - name: Run tests
       env:
-        DISPLAY: ':99'  # Enable display for PyQt5
+        DISPLAY: ':99'
         QT_QPA_PLATFORM: 'offscreen'
       run: |
-        pytest --cov --junitxml=junit.xml -o junit_family=legacy
+        pytest --cov \
+          --cov-report=term \
+          --cov-report=xml:coverage.xml \
+          --junitxml=junit.xml \
+          -o junit_family=legacy
 
     - name: Upload test results to Codecov
       uses: codecov/codecov-action@v6
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         slug: harley029/PyQt_Advanced_Music_Player
+
+    - name: SonarQube Authentication
+      uses: SonarSource/sonarqube-auth-action@v1.2
+      id: auth
+
+    - name: SonarQube Scan
+      uses: SonarSource/sonarqube-scan-action@v8.5.1
+      with:
+        args: >
+          -Dsonar.organization=${{ steps.auth.outputs.organization }}
+          -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
