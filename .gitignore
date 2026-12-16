@@ -15,8 +15,7 @@ build/
 .pytest_cache/
 
 # Dependency locking environments
-.venv-lock/
-.venv-verify/
+.venv
 
 # Downloaded Python wheels
 .wheelhouse/
