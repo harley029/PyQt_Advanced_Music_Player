@@ -159,11 +159,10 @@ pyqt5==5.15.11 \
     --hash=sha256:c8b03dd9380bb13c804f0bdb0f4956067f281785b5e12303d529f0462f9afdc2 \
     --hash=sha256:cd672a6738d1ae33ef7d9efa8e6cb0a1525ecf53ec86da80a9e1b6ec38c8d0f1
     # via -r requirements.txt
-pyqt5-qt5==5.15.16 \
-    --hash=sha256:18b6fec012de60921fcb131cf2a21368171dc29050d43e4b81a64be407a36105 \
-    --hash=sha256:2cfa8f50dd29618ef98f29355f83d8a5f3e41003be22128e9b5d94d214b6b468 \
-    --hash=sha256:5ee1754a6460849cba76c0f0c490c0ccc3b514abc780b141cf772db22b76b54b \
-    --hash=sha256:e1a0e7ae35a7615c74a293705204579650930486a89af23082462f429dae504a
+pyqt5-qt5==5.15.14 \
+    --hash=sha256:730da7e6a97f6bad1b6df21082fe625647730418bc83e20cbc2ff6401ed0a8be \
+    --hash=sha256:aa3911276b1a1aa9b5b9cba687ef905faddd706980d34e234312591c3d3cbef8 \
+    --hash=sha256:c89b35b2aaf24d2805cc76fe31880c77b7f7557db8aafb26f1015f1bba7031d6
     # via
     #   -r requirements.txt
     #   pyqt5
